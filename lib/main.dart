@@ -1,72 +1,72 @@
-import 'package:flutter/material.dart'; // Flutter UI library
-import 'package:flutter/services.dart'; // gives access to the clipboard
+import 'package:flutter/material.dart'; //  UI library
+import 'package:flutter/services.dart';
 
-void main() => runApp(const BaseConverterApp()); // starts the app
+void main() => runApp(const BaseConverterApp()); 
 
-const navy = Color(0xFF0A1F44); // our main navy color
+const navy = Color(0xFF0A1F44); 
 
-class BaseConverterApp extends StatelessWidget { // root widget (never changes)
-  const BaseConverterApp({super.key}); // constructor
+class BaseConverterApp extends StatelessWidget { never changes
+  const BaseConverterApp({super.key});
 
   @override
-  Widget build(BuildContext context) { // builds the app
-    return MaterialApp( // wraps the whole app
+  Widget build(BuildContext context) { 
+    return MaterialApp( // wraps the  app
       debugShowCheckedModeBanner: false, // hides the red "debug" label
-      title: 'Base Converter', // app name
-      themeMode: ThemeMode.system, // follows phone light/dark mode
-      theme: ThemeData( // light theme: white background, navy items
-        scaffoldBackgroundColor: Colors.white, // page color
+      title: 'Base Converter', 
+      themeMode: ThemeMode.system,
+      theme: ThemeData(
+        scaffoldBackgroundColor: Colors.white, 
         colorScheme: const ColorScheme.light(primary: navy, onPrimary: Colors.white, surface: Colors.white),
       ),
-      darkTheme: ThemeData( // dark theme: navy background, white items
-        scaffoldBackgroundColor: navy, // page color
+      darkTheme: ThemeData( 
+        scaffoldBackgroundColor: navy, 
         colorScheme: const ColorScheme.dark(primary: Colors.white, onPrimary: navy, surface: navy),
       ),
-      home: const HomePage(), // first screen
+      home: const HomePage(), 
     );
   }
 }
 
-class HomePage extends StatefulWidget { // screen that changes over time
-  const HomePage({super.key}); // constructor
+class HomePage extends StatefulWidget { //  changes over time
+  const HomePage({super.key}); 
 
   @override
-  State<HomePage> createState() => _HomePageState(); // links to its state class
+  State<HomePage> createState() => _HomePageState(); 
 }
 
 class _HomePageState extends State<HomePage> {
-  static const bases = {2: 'BIN', 8: 'OCT', 10: 'DEC', 16: 'HEX'}; // supported bases and their names
-  static const digits = '0123456789ABCDEF'; // all possible keys in order
-  int base = 10; // currently selected input base
-  String input = ''; // what the user typed so far
+  static const bases = {2: 'BIN', 8: 'OCT', 10: 'DEC', 16: 'HEX'}; 
+  static const digits = '0123456789ABCDEF'; 
+  int base = 10; 
+  String input = ''; 
 
-  String convert(int to) { // converts the input into base "to"
-    if (input.isEmpty) return '0'; // nothing typed -> show 0
-    return BigInt.parse(input, radix: base).toRadixString(to).toUpperCase(); // parse then rewrite in new base
+  String convert(int to) {
+    if (input.isEmpty) return '0'; 
+    return BigInt.parse(input, radix: base).toRadixString(to).toUpperCase();
   }
 
-  void press(String key) => setState(() => input += key); // adds a digit and redraws instantly
+  void press(String key) => setState(() => input += key); // 
 
   void backspace() => setState(() { // removes the last digit
-    if (input.isNotEmpty) input = input.substring(0, input.length - 1); // only if not empty
+    if (input.isNotEmpty) input = input.substring(0, input.length - 1); 
   });
 
   void clear() { // wipes everything
-    setState(() => input = ''); // empty the input
-    show('Cleared'); // feedback message
+    setState(() => input = '');
+    show('Cleared'); 
   }
 
-  void changeBase(int newBase) => setState(() { // switch the input base
-    input = input.isEmpty ? '' : convert(newBase); // keep the same value in the new base
-    base = newBase; // save the new base
+  void changeBase(int newBase) => setState(() { 
+    input = input.isEmpty ? '' : convert(newBase); 
+    base = newBase; 
   });
 
-  void copy(String value) { // copies a result
-    Clipboard.setData(ClipboardData(text: value)); // puts text in the clipboard
-    show('Copied $value'); // feedback message
+  void copy(String value) { 
+    Clipboard.setData(ClipboardData(text: value)); 
+    show('Copied $value');
   }
 
-  void show(String message) { // shows a small message at the bottom
+  void show(String message) { 
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar() // remove any old message
       ..showSnackBar(SnackBar(content: Text(message), duration: const Duration(seconds: 1))); // show new one
@@ -74,12 +74,12 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) { // draws the screen
-    final c = Theme.of(context).colorScheme; // shortcut to theme colors
-    return Scaffold( // basic page structure
-      appBar: AppBar( // top bar
+    final c = Theme.of(context).colorScheme;
+    return Scaffold( 
+      appBar: AppBar( 
         title: const Text('Base Converter', style: TextStyle(fontWeight: FontWeight.w600, letterSpacing: 1)),
-        centerTitle: true, // title in the middle
-        backgroundColor: Colors.transparent, // blends with the page
+        centerTitle: true,
+        backgroundColor: Colors.transparent, 
         elevation: 0, // no shadow
       ),
       body: SafeArea( // avoids notches and edges
@@ -88,10 +88,10 @@ class _HomePageState extends State<HomePage> {
           child: Column( // stacks widgets vertically
             children: [
               SegmentedButton<int>( // base selector (BIN / OCT / DEC / HEX)
-                showSelectedIcon: false, // hides the check icon
-                segments: bases.entries.map((e) => ButtonSegment(value: e.key, label: Text(e.value))).toList(), // one button per base
-                selected: {base}, // highlights the current base
-                onSelectionChanged: (s) => changeBase(s.first), // runs when user taps one
+                showSelectedIcon: false, 
+                segments: bases.entries.map((e) => ButtonSegment(value: e.key, label: Text(e.value))).toList(), 
+                selected: {base}, 
+                onSelectionChanged: (s) => changeBase(s.first), 
               ),
               const SizedBox(height: 16), // empty gap
               Expanded( // results take the free space
