@@ -97,12 +97,12 @@ class _HomePageState extends State<HomePage> {
               Expanded( // results take the free space
                 child: ListView( // scrollable list on small screens
                   children: bases.entries.where((e) => e.key != base).map((e) { // all bases except the input one
-                    final value = convert(e.key); // converted value
-                    return Card( // one result card
-                      elevation: 0, // flat look
+                    final value = convert(e.key); 
+                    return Card( 
+                      elevation: 0, 
                       color: c.primary.withValues(alpha: 0.08), // soft tint of the main color
                       child: ListTile(
-                        title: Text(e.value, style: TextStyle(color: c.primary.withValues(alpha: 0.6), fontSize: 12)), // base name
+                        title: Text(e.value, style: TextStyle(color: c.primary.withValues(alpha: 0.6), fontSize: 12)), 
                         subtitle: Text(value, style: TextStyle(color: c.primary, fontSize: 22, fontWeight: FontWeight.w600)), // result
                         trailing: IconButton(icon: const Icon(Icons.copy), onPressed: () => copy(value)), // copy button
                       ),
